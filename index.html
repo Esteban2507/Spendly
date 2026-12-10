@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Spendly - Control Dinámico de Gastos Personales</title>
   <meta name="description" content="Spendly: control de gastos mensuales, presupuesto interactivo, gráficos de evolución y PWA offline">
-  <meta name="theme-color" content="#0d9488">
+  <meta name="theme-color" content="#00e5bc">
 
   <!-- PWA & Favicons -->
   <link rel="manifest" href="./manifest.webmanifest">
@@ -238,6 +238,64 @@
           <input id="rsfile" type="file" accept="application/json,.json" hidden>
         </div>
       </div>
+
+      <!-- Gestión de Categorías Personalizadas -->
+      <div class="card" id="categories-manager-card">
+        <div class="row between" style="align-items:flex-start;margin-bottom:12px">
+          <div>
+            <h2><span>🏷️</span> Categorías Personalizadas</h2>
+            <div class="sub">Personaliza tus categorías de gastos, añade nuevos emojis o colores, o crea las tuyas propias.</div>
+          </div>
+          <button id="btn-reset-categories" class="btn-secondary" style="font-size:12px;padding:6px 10px" title="Restaura las 8 categorías originales de Spendly">
+            Restaurar por defecto
+          </button>
+        </div>
+
+        <!-- Lista de categorías existentes -->
+        <div id="settings-categories-list" class="settings-categories-list"></div>
+
+        <!-- Formulario editor de categorías -->
+        <div id="category-editor-box" class="category-editor-box">
+          <h3 id="cat-editor-title" style="margin:0 0 12px 0;font-size:15px;display:flex;align-items:center;gap:6px">
+            <span>✨</span> <span id="cat-editor-heading-text">Nueva categoría</span>
+          </h3>
+
+          <div class="cat-editor-fields">
+            <div class="cat-field-row">
+              <div style="flex:1">
+                <label class="lbl" for="cat-edit-name" style="display:block;margin-bottom:4px">Nombre</label>
+                <input id="cat-edit-name" placeholder="Ej. Mascotas, Gimnasio..." maxlength="30" style="width:100%">
+              </div>
+              <div style="width:110px">
+                <label class="lbl" for="cat-edit-icon" style="display:block;margin-bottom:4px">Icono / Emoji</label>
+                <input id="cat-edit-icon" placeholder="🏷️" maxlength="4" style="width:100%;text-align:center;font-size:18px">
+              </div>
+            </div>
+
+            <!-- Selector rápido de emojis -->
+            <div>
+              <label class="lbl" style="display:block;margin-bottom:4px">Emojis populares</label>
+              <div id="emoji-picker-quick" class="emoji-picker-quick"></div>
+            </div>
+
+            <!-- Selector y paleta de color -->
+            <div>
+              <label class="lbl" style="display:block;margin-bottom:4px">Color representativo</label>
+              <div class="row" style="align-items:center;gap:10px">
+                <input id="cat-edit-color" type="color" value="#00E5BC" style="width:48px;height:38px;padding:2px;cursor:pointer">
+                <div id="color-palette-quick" class="color-palette-quick"></div>
+              </div>
+            </div>
+          </div>
+
+          <div id="cat-editor-error" class="err" style="margin-top:10px;display:none"></div>
+
+          <div class="row" style="margin-top:14px;gap:8px">
+            <button id="btn-save-category" class="pri">Guardar Categoría</button>
+            <button id="btn-cancel-cat-edit" class="btn-secondary" style="display:none">Cancelar</button>
+          </div>
+        </div>
+      </div>
     </section>
   </main>
 
@@ -310,14 +368,31 @@
     </div>
   </div>
 
-  <!-- Librería PDF.js para lectura de comprobantes PDF -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <!-- Modal de Eliminación y Reasignación Segura de Categoría -->
+  <div id="cat-delete-modal" class="modal-overlay" hidden>
+    <div class="modal-container" style="max-width:440px">
+      <div class="modal-header">
+        <div class="modal-title">
+          <span class="modal-title-icon">🗑️</span>
+          <h3 id="cat-delete-title" style="margin:0;font-size:18px">Eliminar Categoría</h3>
+        </div>
+        <button type="button" class="btn-close-modal" id="btn-close-cat-modal" aria-label="Cerrar modal">✕</button>
+      </div>
+      <div style="padding:16px 0">
+        <p id="cat-delete-msg" style="margin:0 0 14px 0;line-height:1.45;font-size:14px;color:var(--tx)"></p>
+        <div id="cat-reassign-group">
+          <label class="lbl" for="reassign-cat-select" style="display:block;margin-bottom:6px">Reasignar movimientos y reglas a:</label>
+          <select id="reassign-cat-select" style="width:100%"></select>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" id="btn-cancel-cat-delete" class="btn-secondary">Cancelar</button>
+        <button type="button" id="btn-confirm-cat-delete" class="pri danger">Eliminar y Reasignar</button>
+      </div>
+    </div>
+  </div>
 
-  <!-- Módulos JavaScript -->
-  <script src="./js/state.js"></script>
-  <script src="./js/recurring.js"></script>
-  <script src="./js/chart.js"></script>
-  <script src="./js/scanner.js"></script>
-  <script src="./js/app.js"></script>
+  <!-- Módulo Principal ES6 -->
+  <script type="module" src="./js/app.js"></script>
 </body>
 </html>
